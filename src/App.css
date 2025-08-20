@@ -1,38 +1,111 @@
-.App {
+body {
+  margin: 0;
+  font-family: "Segoe UI", sans-serif;
+  background: #1e1e2f;
+  color: #f4f4f4;
+}
+
+/* Dashboard layout */
+.dashboard {
+  display: flex;
+  height: 100vh;
+}
+
+/* Sidebar */
+.sidebar {
+  width: 250px;
+  background: linear-gradient(180deg, #2c2c3e, #1f1f2e);
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  border-right: 1px solid #3d3d55;
+}
+
+.sidebar h2 {
+  margin-bottom: 20px;
+  color: #ffd369;
+  font-size: 1.3rem;
   text-align: center;
 }
 
-.App-logo {
-  height: 40vmin;
-  pointer-events: none;
+.sidebar button {
+  background: #3d3d55;
+  border: none;
+  color: #f4f4f4;
+  padding: 12px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 500;
+  text-align: left;
+  transition: all 0.25s ease;
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  .App-logo {
-    animation: App-logo-spin infinite 20s linear;
-  }
+.sidebar button:hover {
+  background: #4dd0e1;
+  color: #121212;
+  transform: translateX(5px);
 }
 
-.App-header {
-  background-color: #282c34;
-  min-height: 100vh;
+/* Input group (for dynamic tools like weather/city search) */
+.input-group {
   display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  font-size: calc(10px + 2vmin);
-  color: white;
+  gap: 6px;
+  margin-top: 12px;
 }
 
-.App-link {
-  color: #61dafb;
+.input-group input {
+  flex: 1;
+  padding: 10px;
+  border: none;
+  border-radius: 6px;
+  outline: none;
+  font-size: 0.9rem;
 }
 
-@keyframes App-logo-spin {
-  from {
-    transform: rotate(0deg);
-  }
-  to {
-    transform: rotate(360deg);
-  }
+/* Main content */
+.main {
+  flex: 1;
+  padding: 30px;
+  overflow-y: auto;
+}
+
+.main h1 {
+  font-size: 1.8rem;
+  margin-bottom: 20px;
+  color: #4dd0e1;
+}
+
+/* ToolCard styling */
+.tool-card {
+  background: #2e2e42;
+  border-radius: 12px;
+  padding: 20px;
+  margin-bottom: 20px;
+  box-shadow: 0px 4px 12px rgba(0, 0, 0, 0.35);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.tool-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0px 6px 18px rgba(0, 0, 0, 0.45);
+}
+
+.tool-card h3 {
+  margin-top: 0;
+  color: #ff9ff3;
+  font-size: 1.2rem;
+}
+
+/* Tool output */
+pre {
+  white-space: pre-wrap;
+  word-wrap: break-word;
+  color: #c3e88d;
+  font-family: "Fira Code", monospace;
+  font-size: 0.95rem;
+  background: #1e1e30;
+  padding: 12px;
+  border-radius: 6px;
+  overflow-x: auto;
 }
